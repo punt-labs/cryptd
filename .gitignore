@@ -212,3 +212,6 @@ Lux.ini
 # differ on the suffix — .CLAUDE.md.lock and .CLAUDE.md.punt-import.lock
 # both appear.
 .*.lock
+
+# beads runtime state (punt-labs/beads)
+.beads/
