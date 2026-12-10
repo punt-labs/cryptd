@@ -11,6 +11,7 @@
 !.env.example
 .envrc.local
 .direnv
+.biff.local
 .claude/settings.local.json
 .claude/settings.local.*
 .claude/mcp.local.json
@@ -25,17 +26,20 @@
 .punt-labs/**/local/**
 .punt-labs/**/*.local.*
 .punt-labs/quarry/captures/
-# Ethos vendored registry runtime state, never committed. cryptd's policy
-# (see CLAUDE.md "Ethos Integration" / mission lifecycle): the live
-# missions/ tree and the missions.jsonl index are per-run runtime churn;
-# only closed missions, exported to missions-closed/ and redacted, are
-# tracked. sessions/ is per-run too. (This differs from vox, whose own
-# .gitignore tracks durable records under missions/ -- the rollout script's
-# dedup exempts .punt-labs/ethos/ so this per-repo policy survives rollout,
-# see gitignore-canonical-rollout.sh.)
-.punt-labs/ethos/sessions/
-.punt-labs/ethos/missions/
-.punt-labs/ethos/missions.jsonl
+# Ethos mission lock files are per-run runtime churn, never committed.
+# missions/ is NOT blanket-ignored here -- vox's own .gitignore tracks
+# durable mission records (contract.yaml, results.yaml, reflections.yaml,
+# log.jsonl) under .punt-labs/ethos/missions/ by design. The mission-wide
+# .create.lock is covered by the global **/.create.lock below;
+# missions/**/.lock catches a per-mission lock at any nesting depth.
+# ethos owns its sessions/ entry: its storage upgrade removes that line
+# from every repo, so the template does not carry it.
+#
+# The rollout script's dedup exempts .punt-labs/ethos/ specifically
+# (ethos policy is per-repo, not universal -- see
+# gitignore-canonical-rollout.sh) so a repo's own .punt-labs/ethos/* rule
+# survives rollout untouched.
+.punt-labs/ethos/missions/**/.lock
 .punt-labs/vox/ephemeral/
 .punt-labs/vox/vox.local.md
 .punt-labs/lux.md
@@ -164,14 +168,14 @@ timeline.xctimeline
 *.toc
 
 # === Repo-specific ===
+# Kept from this repo's earlier canonical block (not in the template).
+.punt-labs/ethos/missions/
+.punt-labs/ethos/missions.jsonl
+
 # Build output (root-only, not cmd/ subdirs)
 /crypt*
-dist/
 
 # Go
-*.test
-*.out
-coverage.out
 
 # Save files
 .dungeon/
@@ -193,7 +197,6 @@ prfaq.bbl
 # citation/reference check so the log can be read. Never commit it.
 prfaq.build.pdf
 prfaq.bcf
-.idea/
 copilot-session-*.md
 
 # Local Claude tool settings
@@ -211,7 +214,5 @@ Lux.ini
 # pattern is broad because the lock's name is the host file's, and tools
 # differ on the suffix — .CLAUDE.md.lock and .CLAUDE.md.punt-import.lock
 # both appear.
-.*.lock
 
 # beads runtime state (punt-labs/beads)
-.beads/
