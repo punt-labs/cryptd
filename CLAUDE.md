@@ -357,7 +357,7 @@ All code changes go on feature branches. Never commit directly to main. **Pushin
 
 ### Code Review
 
-PR review follows punt-kit/standards/pr-review.md: local review (qodo review + silent-failure-hunter + code-reviewer) before the PR, then Qodo and Bugbot once at open, at most two rounds, Copilot only on request.
+PR review follows punt-kit/standards/pr-review.md: local review (Qodo's `start-pre-pr-review` on the Qodo MCP server, never the `qodo` CLI, + silent-failure-hunter + code-reviewer) before the PR, then Qodo and Bugbot once at open, at most two rounds, Copilot only on request.
 
 Do not assume a clean CI run means the PR is ready: Qodo and Bugbot post comments minutes after CI completes. Read and address every comment before merging.
 
